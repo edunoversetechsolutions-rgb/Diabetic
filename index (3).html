@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b2b">
+<title>RetinaAI — Diabetic Retinopathy Screening</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#071b2b;--panel:#0d2638;--panel2:#102e42;--line:rgba(178,211,226,.13);--text:#eef7fb;--muted:#9bb2c1;--mint:#70e1c0;--blue:#72b9ff;--danger:#ff858b;--gold:#f5c777;--shadow:0 22px 70px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(49,139,161,.2),transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:250px;position:fixed;inset:0 auto 0 0;padding:28px 18px;background:rgba(5,22,35,.88);border-right:1px solid var(--line);backdrop-filter:blur(18px);z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 12px 32px}.brand-mark{height:38px;width:38px;border-radius:13px;background:linear-gradient(135deg,#73e5c2,#4da9da);display:grid;place-items:center;color:#062235;font-size:21px;font-weight:800;box-shadow:0 8px 25px #5cd5b333}.brand strong{font:800 18px Manrope;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.8px;margin-top:2px}.nav-label{font-size:10px;color:#668194;letter-spacing:1.7px;padding:12px 13px 9px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#9db2c0;text-align:left;padding:12px 13px;border-radius:11px;display:flex;gap:12px;align-items:center;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(90deg,rgba(112,225,192,.15),rgba(112,225,192,.04));color:var(--mint)}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.secure{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(16,46,66,.65)}.secure .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:7px;box-shadow:0 0 10px var(--mint)}.secure b{font-size:11px}.secure p{font-size:10px;line-height:1.6;color:var(--muted);margin:9px 0 0}.main{margin-left:250px;width:calc(100% - 250px);padding:27px 42px 55px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.crumb{font-size:12px;color:var(--muted)}.crumb span{color:var(--text)}.top-actions{display:flex;align-items:center;gap:12px}.status{border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:#b8d1dc;font-size:11px}.status i{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;margin-right:7px}.avatar{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#315a70,#18364b);display:grid;place-items:center;font-weight:700;font-size:12px}.section{display:none;animation:fade .35s ease}.section.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--mint);font-weight:700}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:stretch}.hero-copy{padding:28px 0}.hero h1{font:800 clamp(32px,4vw,53px)/1.12 Manrope;letter-spacing:-2.1px;margin:15px 0}.hero h1 em{font-style:normal;color:var(--mint)}.hero-copy>p{color:var(--muted);max-width:610px;line-height:1.8;font-size:14px}.hero-buttons{display:flex;gap:11px;margin-top:25px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:10px;padding:12px 17px;font-weight:700;font-size:12px;transition:.2s}.btn-primary{background:linear-gradient(120deg,#7ae7c4,#60c6d5);color:#062437;box-shadow:0 10px 25px #66d9be22}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px #66d9be38}.btn-ghost{background:rgba(255,255,255,.035);border-color:var(--line);color:var(--text)}.btn-ghost:hover{border-color:#6ed8bf88}.hero-visual{border:1px solid var(--line);border-radius:23px;min-height:270px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1a5361 0,#123447 36%,#0b2436 70%)}.orbit{position:absolute;width:220px;height:220px;border:1px solid #83e6d333;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #83e6d322;border-radius:50%;inset:18px}.orbit:after{inset:42px}.retina-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#f8bd84 0 3%,#a64c44 5%,#7b343c 24%,#d77b62 42%,#793d4b 61%,#321f36 74%,#101c31 76%);box-shadow:0 0 45px #e57c6855,inset 0 0 25px #1b1428;overflow:hidden}.retina-art:before{content:"";position:absolute;width:65px;height:2px;background:#f6c49b;top:50%;left:50%;transform:rotate(24deg);transform-origin:left;box-shadow:0 13px 0 -0.5px #f6c49b,0 -14px 0 -0.5px #f6c49b}.retina-art:after{content:"";position:absolute;width:2px;height:75px;background:#f6c49b;top:20px;left:72px;transform:rotate(43deg);box-shadow:18px 8px 0 -0.5px #f6c49b,-18px 10px 0 -0.5px #f6c49b}.scan-tag{position:absolute;bottom:18px;left:20px;font-size:10px;color:#c1dce5;letter-spacing:1px}.scan-tag b{color:var(--mint);font-weight:600}.float-chip{position:absolute;right:16px;top:18px;padding:9px 11px;border:1px solid #a8e7da33;background:#0b2639cc;border-radius:10px;font-size:10px;color:#d8f6ee}.float-chip strong{color:var(--mint);display:block;font-size:13px;margin-top:3px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px 0 34px}.stat{border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,48,68,.8),rgba(10,33,49,.8));border-radius:15px;padding:17px 18px}.stat small{font-size:10px;color:var(--muted);letter-spacing:.5px}.stat strong{display:block;font:700 23px Manrope;margin:8px 0 3px}.stat span{font-size:10px;color:var(--mint)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 16px}.section-head h2{font:700 21px Manrope;margin:7px 0 0;letter-spacing:-.5px}.section-head p{color:var(--muted);font-size:11px;margin:6px 0 0}.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(15,42,61,.94),rgba(9,30,46,.94));border-radius:18px;box-shadow:var(--shadow)}.analyzer{display:grid;grid-template-columns:1fr .8fr;gap:16px}.upload-panel{padding:22px}.dropzone{min-height:275px;border:1px dashed #4e8191;border-radius:14px;background:linear-gradient(145deg,rgba(75,154,157,.08),rgba(18,57,75,.13));display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;transition:.2s;position:relative}.dropzone.drag{border-color:var(--mint);background:#72e1c011}.upload-icon{width:54px;height:54px;border-radius:17px;background:#6ad9bd18;display:grid;place-items:center;color:var(--mint);font-size:24px;margin-bottom:14px}.dropzone h3{font:700 15px Manrope;margin:0 0 7px}.dropzone p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 17px}.dropzone input{display:none}.file-meta{font-size:10px;color:var(--mint);margin-top:12px;max-width:100%;overflow-wrap:anywhere}.preview{display:none;max-width:100%;max-height:190px;border-radius:12px;object-fit:contain;margin-bottom:12px}.upload-foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:var(--muted);font-size:10px}.result-panel{padding:22px;display:flex;flex-direction:column}.result-placeholder{flex:1;min-height:270px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}.result-placeholder .target{font-size:36px;color:#5f899b;margin-bottom:10px}.result-placeholder p{font-size:11px;line-height:1.7;max-width:230px}.result-content{display:none}.result-top{display:flex;justify-content:space-between;align-items:center}.result-top span{font-size:10px;color:var(--muted)}.severity{font:700 21px Manrope;margin:14px 0 4px}.risk{font-size:12px;color:var(--muted)}.meter{height:7px;background:#18394c;border-radius:20px;margin:16px 0 19px;overflow:hidden}.meter div{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold),var(--danger));border-radius:20px;transition:width .7s}.prob-title{font-size:10px;color:var(--muted);margin-bottom:10px}.prob-row{display:grid;grid-template-columns:92px 1fr 35px;gap:8px;align-items:center;margin:9px 0;font-size:10px}.prob-track{height:5px;background:#1a3a4d;border-radius:10px;overflow:hidden}.prob-track i{display:block;height:100%;background:var(--blue);border-radius:10px}.disclaimer{border-left:2px solid var(--gold);padding:10px 11px;background:#f5c7770b;border-radius:0 9px 9px 0;color:#c5b18a;font-size:9px;line-height:1.6;margin-top:18px}.history-panel{margin-top:18px;padding:20px}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.history-head h3{font:700 14px Manrope;margin:0}.clear-btn{border:0;background:none;color:#91aab8;font-size:10px}.history-empty{font-size:11px;color:var(--muted);padding:20px 0;text-align:center}.history-item{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:12px 2px;border-top:1px solid var(--line);font-size:11px}.history-item small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:9px;padding:5px 8px;border-radius:20px;background:#70e1c018;color:var(--mint)}.pill.warn{background:#f5c77718;color:var(--gold)}.pill.high{background:#ff858b18;color:var(--danger)}.content-panel{padding:25px;margin-bottom:17px}.content-panel h3{font:700 16px Manrope;margin:0 0 9px}.content-panel p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}.grade-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}.grade{padding:16px 13px;border:1px solid var(--line);border-radius:13px;background:#0b2638}.grade .n{font:700 19px Manrope;color:var(--mint)}.grade b{display:block;font-size:11px;margin:7px 0}.grade p{font-size:10px;line-height:1.55}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:17px}.step{border:1px solid var(--line);border-radius:13px;padding:17px;background:#0b2638}.step .num{color:var(--mint);font:700 11px Manrope}.step h4{font:700 12px Manrope;margin:10px 0 6px}.step p{font-size:10px;color:var(--muted);line-height:1.65}.footer{border-top:1px solid var(--line);padding-top:18px;margin-top:40px;display:flex;justify-content:space-between;color:#718b9b;font-size:9px}.toast{position:fixed;right:22px;bottom:22px;padding:13px 17px;border:1px solid #70e1c055;background:#0c2c3e;border-radius:12px;color:var(--text);font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:none}.mobile-menu{display:none}
+@media(max-width:1050px){.main{padding:24px 25px}.hero{grid-template-columns:1fr .7fr}.analyzer{grid-template-columns:1fr}.result-placeholder{min-height:190px}.grade-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.sidebar{width:0;padding:0;border:0;overflow:hidden;transition:.25s}.sidebar.open{width:250px;padding:25px 18px;border-right:1px solid var(--line)}.main{margin:0;width:100%;padding:18px 16px 35px}.mobile-menu{display:grid;place-items:center;border:1px solid var(--line);background:#102e42;color:white;border-radius:9px;width:35px;height:35px}.topbar{gap:12px;margin-bottom:17px}.topbar .crumb{flex:1}.status{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:15px 0 0}.hero-visual{min-height:220px}.stats{gap:8px}.stat{padding:13px 11px}.stat strong{font-size:18px}.stat small{font-size:9px}.grade-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.section-head{align-items:start;gap:10px;flex-direction:column}.footer{gap:10px;flex-direction:column}.history-item{grid-template-columns:1fr auto}.history-item .date{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">✳</div><div><strong>RetinaAI</strong><small>VISION INTELLIGENCE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">⌂</span>Overview</button>
+    <button data-page="screening"><span class="ico">◎</span>Retina screening</button>
+    <button data-page="about"><span class="ico">✧</span>About the model</button>
+    <button data-page="guide"><span class="ico">▤</span>DR grading guide</button>
+  </nav>
+  <div class="side-bottom"><div class="secure"><b><i class="dot"></i>Local demo environment</b><p>Your selected image stays in this browser. No image is uploaded to a server.</p></div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="crumb">RetinaAI <span>/</span> <span id="crumbPage">Overview</span></div>
+  <div class="top-actions"><div class="status"><i></i>Frontend demo</div><div class="avatar">RA</div></div>
+</header>
+
+<section class="section active" id="overview">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">AI-ASSISTED RETINAL SCREENING</div>
+      <h1>See beyond the<br><em>surface.</em></h1>
+      <p>An elegant, interactive demonstration of diabetic retinopathy grading. Explore a five-level classification workflow using retinal fundus imagery, designed around the APTOS dataset and a CNN-based research concept.</p>
+      <div class="hero-buttons"><button class="btn btn-primary" onclick="showPage('screening')">Start a screening&nbsp; →</button><button class="btn btn-ghost" onclick="showPage('about')">Explore the project</button></div>
+    </div>
+    <div class="hero-visual"><div class="orbit"></div><div class="retina-art"></div><div class="float-chip">RETINAL IMAGE<strong>5-level grading</strong></div><div class="scan-tag">OPTICAL FUNDUS <b>• VISUAL ANALYSIS</b></div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>CLASSIFICATION LEVELS</small><strong>05</strong><span>From No DR to Proliferative DR</span></div>
+    <div class="stat"><small>RESEARCH DATASET</small><strong>APTOS</strong><span>Retinal fundus images</span></div>
+    <div class="stat"><small>MODEL APPROACH</small><strong>CNN</strong><span>Deep learning concept</span></div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">GET STARTED</div><h2>Screening workspace</h2><p>Upload a retinal fundus image to explore the interface.</p></div><button class="btn btn-ghost" onclick="showPage('screening')">Open workspace →</button></div>
+  <div class="panel content-panel"><h3>Designed for a clear screening workflow</h3><p>Choose an image, inspect the preview, and run the interactive demonstration. The result panel displays the five DR grades and a sample confidence distribution. This standalone page does not contain or execute a trained neural network.</p></div>
+</section>
+
+<section class="section" id="screening">
+  <div class="section-head"><div><div class="eyebrow">IMAGE ANALYSIS WORKSPACE</div><h2>Retina screening</h2><p>Upload a clear retinal fundus photograph to begin.</p></div></div>
+  <div class="analyzer">
+    <div class="panel upload-panel">
+      <div class="eyebrow">01 / IMAGE INPUT</div>
+      <div class="dropzone" id="dropzone">
+        <img class="preview" id="preview" alt="Selected retinal image preview">
+        <div class="upload-icon" id="uploadIcon">⇧</div>
+        <h3 id="dropTitle">Drop your retinal image here</h3>
+        <p id="dropText">Select a fundus photograph from your device.<br>Supported formats: JPG, JPEG, PNG, WEBP</p>
+        <label class="btn btn-ghost" for="fileInput">Browse image</label>
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+        <div class="file-meta" id="fileMeta"></div>
+      </div>
+      <div class="upload-foot"><span>Recommended: clear, well-lit fundus image</span><button class="clear-btn" id="removeImage">Remove image</button></div>
+      <button class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:17px" disabled>Analyze image&nbsp; →</button>
+    </div>
+    <div class="panel result-panel">
+      <div class="eyebrow">02 / SCREENING RESULT</div>
+      <div class="result-placeholder" id="resultPlaceholder"><div><div class="target">◎</div><b style="font-size:12px;color:#d8e9ef">Your result will appear here</b><p>Upload an image and select Analyze image to view the interactive demo output.</p></div></div>
+      <div class="result-content" id="resultContent">
+        <div class="result-top"><span>DEMO CLASSIFICATION</span><span id="resultTime"></span></div>
+        <div class="severity" id="severity">No DR</div><div class="risk" id="riskText">Illustrative result</div>
+        <div class="meter"><div id="riskMeter"></div></div>
+        <div class="prob-title">ILLUSTRATIVE CLASS PROBABILITIES</div>
+        <div id="probabilities"></div>
+        <div class="disclaimer">Demo only — these values are simulated for interface demonstration. This page does not run a trained CNN or provide a medical diagnosis. Consult a qualified eye-care professional for clinical assessment.</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel history-panel"><div class="history-head"><h3>Recent screening activity</h3><button class="clear-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="history-empty">No screening activity yet. Your demo analyses will appear here.</div></div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head"><div><div class="eyebrow">PROJECT OVERVIEW</div><h2>About RetinaAI</h2><p>Deep learning concept for diabetic retinopathy classification.</p></div></div>
+  <div class="panel content-panel"><h3>Project objective</h3><p>Diabetic retinopathy is a diabetes-related eye condition that can damage the blood vessels in the retina. This project concept explores automated classification of retinal fundus images into five severity categories. The research workflow described for the project uses the APTOS dataset, image preprocessing, data augmentation, and a convolutional neural network (CNN). A trained model would ordinarily be integrated into a web application for inference.</p></div>
+  <div class="panel content-panel"><h3>Proposed processing pipeline</h3><div class="steps"><div class="step"><div class="num">01 — INPUT</div><h4>Fundus image acquisition</h4><p>Provide a retinal fundus photograph in a supported image format.</p></div><div class="step"><div class="num">02 — PREPROCESSING</div><h4>Image preparation</h4><p>Resize and normalize images; apply suitable augmentation during model training.</p></div><div class="step"><div class="num">03 — CLASSIFICATION</div><h4>CNN inference</h4><p>A trained CNN can estimate the probability of each diabetic retinopathy grade.</p></div></div></div>
+  <div class="panel content-panel"><h3>Dataset and model approach</h3><p>The project abstract identifies the APTOS dataset and a convolutional neural network architecture. It describes preprocessing and data augmentation as methods intended to improve robustness. This standalone frontend is a visual prototype; a real implementation requires the trained model and a connected inference service or an in-browser model.</p></div>
+</section>
+
+<section class="section" id="guide">
+  <div class="section-head"><div><div class="eyebrow">REFERENCE</div><h2>Five-level DR grading guide</h2><p>Severity categories used in the project classification task.</p></div></div>
+  <div class="panel content-panel"><h3>Classification categories</h3><p>The five classes below follow the grading labels described in the project abstract.</p>
+    <div class="grade-grid">
+      <div class="grade"><div class="n">00</div><b>No DR</b><p>No diabetic retinopathy identified in the grading scheme.</p></div>
+      <div class="grade"><div class="n">01</div><b>Mild</b><p>Mild non-proliferative diabetic retinopathy.</p></div>
+      <div class="grade"><div class="n">02</div><b>Moderate</b><p>Moderate non-proliferative diabetic retinopathy.</p></div>
+      <div class="grade"><div class="n">03</div><b>Severe</b><p>Severe non-proliferative diabetic retinopathy.</p></div>
+      <div class="grade"><div class="n">04</div><b>Proliferative DR</b><p>Proliferative diabetic retinopathy, the most advanced category in this scheme.</p></div>
+    </div>
+  </div>
+  <div class="panel content-panel"><h3>Important note</h3><p>These labels are educational descriptions, not a substitute for clinical grading. A real screening system must be validated on appropriate data and assessed by qualified medical professionals before clinical use.</p></div>
+</section>
+
+<footer class="footer"><span>© 2026 RetinaAI · Diabetic Retinopathy Research Prototype</span><span>Standalone frontend demonstration · No backend connection</span></footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const pages=['overview','screening','about','guide'];
+const names={overview:'Overview',screening:'Retina screening',about:'About the model',guide:'DR grading guide'};
+const navButtons=[...document.querySelectorAll('.nav button')];
+function showPage(page){pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===page));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumbPage').textContent=names[page];document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+const fileInput=document.getElementById('fileInput'),preview=document.getElementById('preview'),dropzone=document.getElementById('dropzone'),analyzeBtn=document.getElementById('analyzeBtn');
+let selectedFile=null,objectUrl=null;
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+function setFile(file){if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('Please choose a JPG, PNG, or WEBP image.');return;}if(file.size>15*1024*1024){toast('Please choose an image smaller than 15 MB.');return;}selectedFile=file;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);preview.src=objectUrl;preview.style.display='block';document.getElementById('uploadIcon').style.display='none';document.getElementById('dropTitle').textContent='Image ready for analysis';document.getElementById('dropText').textContent='Preview your selected retinal image below.';document.getElementById('fileMeta').textContent=file.name+' · '+(file.size/1024).toFixed(0)+' KB';analyzeBtn.disabled=false;}
+fileInput.addEventListener('change',e=>setFile(e.target.files[0]));
+['dragenter','dragover'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.remove('drag')}));
+dropzone.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+document.getElementById('removeImage').addEventListener('click',()=>{selectedFile=null;fileInput.value='';if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;preview.removeAttribute('src');preview.style.display='none';document.getElementById('uploadIcon').style.display='grid';document.getElementById('dropTitle').textContent='Drop your retinal image here';document.getElementById('dropText').innerHTML='Select a fundus photograph from your device.<br>Supported formats: JPG, JPEG, PNG, WEBP';document.getElementById('fileMeta').textContent='';analyzeBtn.disabled=true;});
+const grades=['No DR','Mild','Moderate','Severe','Proliferative DR'];
+function makeDemoScores(file){let seed=0;const str=file.name+'-'+file.size+'-'+file.lastModified;for(let i=0;i<str.length;i++)seed=(seed*31+str.charCodeAt(i))>>>0;let vals=[];for(let i=0;i<5;i++){seed=(seed*1664525+1013904223)>>>0;vals.push((seed%1000)+30);}const sum=vals.reduce((a,b)=>a+b,0);return vals.map(v=>v/sum*100);}
+function runAnalysis(){if(!selectedFile){toast('Upload an image first.');return;}analyzeBtn.disabled=true;analyzeBtn.textContent='Preparing demo result…';setTimeout(()=>{const scores=makeDemoScores(selectedFile);const best=scores.indexOf(Math.max(...scores));document.getElementById('resultPlaceholder').style.display='none';document.getElementById('resultContent').style.display='block';document.getElementById('severity').textContent=grades[best];document.getElementById('riskText').textContent='Highest illustrative score · '+scores[best].toFixed(1)+'%';document.getElementById('riskMeter').style.width=scores[best]+'%';document.getElementById('resultTime').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});document.getElementById('probabilities').innerHTML=scores.map((s,i)=>`<div class="prob-row"><span>${grades[i]}</span><div class="prob-track"><i style="width:${s.toFixed(1)}%"></i></div><b>${s.toFixed(1)}%</b></div>`).join('');saveHistory(selectedFile.name,grades[best],scores[best]);analyzeBtn.disabled=false;analyzeBtn.textContent='Analyze again ↻';toast('Demo result generated. This is not a medical diagnosis.');},650);}
+analyzeBtn.addEventListener('click',runAnalysis);
+function getHistory(){try{return JSON.parse(localStorage.getItem('retinaai_history')||'[]')}catch(e){return[]}}
+function saveHistory(filename,grade,score){const items=getHistory();items.unshift({filename,grade,score:score.toFixed(1),date:new Date().toLocaleString()});localStorage.setItem('retinaai_history',JSON.stringify(items.slice(0,8)));renderHistory();}
+function renderHistory(){const items=getHistory(),el=document.getElementById('historyList');if(!items.length){el.className='history-empty';el.textContent='No screening activity yet. Your demo analyses will appear here.';return;}el.className='';el.innerHTML=items.map(x=>{const cls=x.grade==='No DR'?'':(['Mild','Moderate'].includes(x.grade)?'warn':'high');return `<div class="history-item"><div><b>${escapeHtml(x.filename)}</b><small>${escapeHtml(x.date)}</small></div><span class="pill ${cls}">${escapeHtml(x.grade)}</span><b>${x.score}%</b></div>`}).join('');}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('clearHistory').addEventListener('click',()=>{localStorage.removeItem('retinaai_history');renderHistory();toast('Local demo history cleared.');});
+renderHistory();
+</script>
+</body>
+</html>
